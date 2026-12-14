@@ -383,6 +383,58 @@ img { max-width: 100%; display: block; }
   transform: scale(1.015);
 }
 
+/* ---------- Behind the scenes (editing clips) ---------- */
+.bts {
+  max-width: 1000px;
+  margin: 0 auto 6vh;
+  padding: 0 6vw;
+  text-align: center;
+}
+.bts h2 {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+.bts-grid {
+  display: grid;
+  gap: 40px;
+  margin-top: 30px;
+}
+.bts-clip {
+  margin: 0;
+  background: #fff;
+  padding: 14px 14px 10px;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(31,59,44,0.18);
+  position: relative;
+}
+.bts-clip:nth-child(odd) { transform: rotate(-0.6deg); }
+.bts-clip:nth-child(even) { transform: rotate(0.6deg); }
+.bts-clip::before {
+  content: "";
+  position: absolute;
+  top: -10px; left: 50%;
+  transform: translateX(-50%);
+  width: 26px; height: 12px;
+  background: var(--gold);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+}
+.bts-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #111;
+  border-radius: 1px;
+}
+.bts-clip figcaption {
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  color: var(--pine-deep);
+  padding-top: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bts-clip:nth-child(n) { transform: none; }
+}
+
 /* ---------- Lightbox ---------- */
 .lightbox {
   position: fixed;

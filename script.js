@@ -35,6 +35,20 @@ const CARDS = {
   "26": "images/26/card.html",
 };
 
+// Map a year's slug to behind-the-scenes clips shown at the bottom of that
+// year's page. Each clip is an .mp4 with a poster image (a still from the clip).
+const BEHIND_THE_SCENES = {
+  "26": {
+    title: "Proof we did it all by hand",
+    note: "No AI on this card, just a lot of editing. Watch each scene come together.",
+    clips: [
+      { src: "images/26/process/nuns.mp4", poster: "images/26/process/nuns.jpg", caption: "The nuns" },
+      { src: "images/26/process/jail.mp4", poster: "images/26/process/jail.jpg", caption: "The jail" },
+      { src: "images/26/process/truck.mp4", poster: "images/26/process/truck.jpg", caption: "The truck" },
+    ],
+  },
+};
+
 // ---------- Footer year (every page) ----------
 const footerYearEl = document.getElementById("year");
 if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
@@ -101,6 +115,32 @@ if (photoWall) {
       cardFrame.src = cardSrc;
       cardWrap.hidden = false;
     }
+  }
+
+  const bts = BEHIND_THE_SCENES[year.slug];
+  const btsWrap = document.getElementById("bts");
+  if (bts && btsWrap) {
+    document.getElementById("bts-title").textContent = bts.title;
+    document.getElementById("bts-note").textContent = bts.note;
+    const grid = document.getElementById("bts-grid");
+    bts.clips.forEach(({ src, poster, caption }) => {
+      const fig = document.createElement("figure");
+      fig.className = "bts-clip";
+      const video = document.createElement("video");
+      video.src = src;
+      video.poster = poster;
+      video.controls = true;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.setAttribute("aria-label", `Editing the ${caption.toLowerCase().replace(/^the /, "")} scene`);
+      const cap = document.createElement("figcaption");
+      cap.textContent = caption;
+      fig.append(video, cap);
+      grid.appendChild(fig);
+    });
+    btsWrap.hidden = false;
   }
 
   const emptyState = document.getElementById("empty-state");

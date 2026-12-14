@@ -398,10 +398,13 @@ img { max-width: 100%; display: block; }
   gap: 40px;
   margin-top: 30px;
 }
+.bts .section-sub {
+  margin-bottom: 0;
+}
 .bts-clip {
   margin: 0;
   background: #fff;
-  padding: 14px 14px 10px;
+  padding: 14px;
   border-radius: 2px;
   box-shadow: 0 10px 24px rgba(31,59,44,0.18);
   position: relative;
@@ -424,12 +427,6 @@ img { max-width: 100%; display: block; }
   height: auto;
   background: #111;
   border-radius: 1px;
-}
-.bts-clip figcaption {
-  font-family: "Caveat", cursive;
-  font-size: 1.5rem;
-  color: var(--pine-deep);
-  padding-top: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
   .bts-clip:nth-child(n) { transform: none; }

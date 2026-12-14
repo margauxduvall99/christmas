@@ -159,6 +159,17 @@ img { max-width: 100%; display: block; }
   justify-content: center;
   gap: 14px;
 }
+.cta-alt {
+  background: transparent;
+  color: var(--pine-deep);
+  border: 2px solid var(--pine);
+  box-shadow: none;
+  padding: 11px 24px;
+}
+.cta-alt:hover {
+  box-shadow: 0 6px 14px var(--paper-shadow);
+}
+/* For a year whose card isn't out yet */
 .cta-soon {
   background: transparent;
   color: var(--pine-deep);
@@ -317,6 +328,14 @@ img { max-width: 100%; display: block; }
 }
 .year-card-wrap.year-21 .year-card-frame {
   aspect-ratio: 640 / 880;
+}
+
+/* 2026: a trifold that unfolds top then bottom (three panels stacked when open) */
+.year-card-wrap.year-26 {
+  max-width: 800px;
+}
+.year-card-wrap.year-26 .year-card-frame {
+  aspect-ratio: 760 / 1070;
 }
 
 /* ---------- Photo wall (year page) ---------- */

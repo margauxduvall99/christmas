@@ -11,10 +11,9 @@ const YEARS = [
   { slug: "19", label: "'19" }, { slug: "20", label: "'20" },
   { slug: "21", label: "'21" }, { slug: "22", label: "'22" },
   { slug: "23", label: "'23" }, { slug: "24", label: "'24" },
-  { slug: "25", label: "'25" },
-  // A year whose card isn't ready yet: its page shows a "coming soon" note.
-  // Delete `comingSoon: true` once the card or photos are added.
-  { slug: "26", label: "'26", comingSoon: true },
+  { slug: "25", label: "'25" }, { slug: "26", label: "'26" },
+  // A year whose card isn't ready yet can be marked `comingSoon: true`:
+  // its page then shows a "coming soon" note instead of photos.
 ];
 
 const MAX_PHOTOS_PER_YEAR = 12; // stops trying past this even if all load fine
@@ -33,6 +32,7 @@ const CARDS = {
   "21": "images/21/card.html",
   "24": "images/24/card.html",
   "25": "images/25/card.html",
+  "26": "images/26/card.html",
 };
 
 // ---------- Footer year (every page) ----------
